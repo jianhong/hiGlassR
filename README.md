@@ -15,12 +15,6 @@ if (!require("BiocManager", quietly = TRUE))
 BiocManager::install('jianhong/hiGlassR')
 ```
 
-Development version are available by:
-
-```{r}
-
-```
-
 The dependency of this package is R (>= 4.4.0).
 
 ## Documentation
@@ -44,8 +38,6 @@ is as follows:
     the [jianhong/hiGlassR](https://github.com/jianhong/hiGlassR)
     to your GitHub account
 3.  Make the necessary changes / additions within your forked repository
-    following [Bioconductor
-    contribution](https://contributions.bioconductor.org/)
 4.  Use `devtools::build` and `devtools::check` to check the package
     work properly.
 5.  Submit a Pull Request against the `main` or current
