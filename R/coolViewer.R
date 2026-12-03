@@ -30,8 +30,11 @@ coolViewer <- function(viewconf = default_viewconf(),
 default_viewconf <- function() {
   list(
     editable  = TRUE,
+    viewEditable = TRUE,
+    tracksEditable = TRUE,
+    hideHeader = FALSE,
     zoomFixed = FALSE,
-    trackSourceServers = list("https://higlass.io/api/v1", "https://resgen.io/api/v1/gt/paper-data"),
+    trackSourceServers = list("https://higlass.io/api/v1"),
     exportViewUrl      = "https://higlass.io/api/v1/viewconfs",
     views = list(
       list(
@@ -41,11 +44,13 @@ default_viewconf <- function() {
         initialXDomain = list(1919342630, 1959342630),
         initialYDomain = list(1919342630, 1959342630),
         genomePositionSearchBox = list(
+          # chromInfoPath = 'https://s3.amazonaws.com/pkerp/data/hg19/chromSizes.tsv',
+          # hideAvailableAssemblies = TRUE,
           autocompleteServer = "https://higlass.io/api/v1",
           autocompleteId     = "OHJakQICQD6gTD7skx4EWA",
           chromInfoServer    = "https://higlass.io/api/v1",
           chromInfoId        = "hg19",
-          visible            = FALSE
+          visible            = TRUE
         ),
         layout = list(x = 0, y = 0, w = 12, h = 12,
                       i = "main-view", moved = FALSE, static = FALSE),
@@ -85,6 +90,8 @@ default_viewconf <- function() {
                 type="horizontal-chromosome-labels",
                 height = 30L,
                 uid= "X4e_1DKiQHmyghDa6lLMVA",
+                tilesetUid = 'N12wVGG9SPiTkk03yUayUw',
+                server = 'https://higlass.io/api/v1',
                 options = list(
                   color= "#808080",
                   stroke= "#ffffff",
@@ -143,6 +150,18 @@ default_viewconf <- function() {
                   ),
                   transforms = list(name='ICE', value='weight')
                 )
+                # ,list(
+                #   type = "2d-chromosome-grid",
+                #   local = TRUE,
+                #   orientation = "2d",
+                #   chromInfoPath = "https://s3.amazonaws.com/pkerp/data/hg19/chromSizes.tsv",
+                #   thumbnail = NULL,
+                #   uid = "dg7XLo2kT2CxvJb6cAKBQQ",
+                #   options = list(
+                #     lineStrokeWidth = 1,
+                #     lineStrokeColor = "black"
+                #   )
+                # )
               )
             )
           ),

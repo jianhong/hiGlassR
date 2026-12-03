@@ -24,6 +24,7 @@ importFrom(rhdf5,
 importFrom(rtracklayer,import)
 importFrom(shiny,
   NS,
+  column,
   fileInput,
   fluidPage,
   fluidRow,

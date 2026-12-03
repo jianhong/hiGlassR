@@ -1,4 +1,4 @@
-#' @importFrom shiny NS fileInput fluidRow moduleServer observeEvent parseQueryString reactiveValues
+#' @importFrom shiny NS fileInput fluidRow moduleServer observeEvent parseQueryString reactiveValues column
 NS0 <- function(namespace, id, postfix){
   NS(namespace, id=paste0(id, postfix))
 }

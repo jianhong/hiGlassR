@@ -8,11 +8,14 @@
 default_local_viewconf <- function(localhost="http://127.0.0.1", port=3838) {
   localhost <- paste(localhost, port, sep=':')
   default_router <- .globals$api_path
+  full_router <- paste0(localhost, default_router)
   list0L <- setNames(list(), character(0))
   list(
     editable  = TRUE,
+    tracksEditable = TRUE,
+    hideHeader = FALSE,
     zoomFixed = FALSE,
-    trackSourceServers = list(localhost),          # same origin — no port juggling
+    trackSourceServers = list(full_router, "https://higlass.io/api/v1"),          # same origin — no port juggling
     exportViewUrl      = paste0(default_router, "/viewconfs"),
     views = list(
       list(
@@ -20,9 +23,9 @@ default_local_viewconf <- function(localhost="http://127.0.0.1", port=3838) {
         initialXDomain = list(0, 2000000000),
         initialYDomain = list(0, 2000000000),
         genomePositionSearchBox = list(
-           autocompleteServer = paste0(localhost, default_router),
+           autocompleteServer = full_router,
            autocompleteId     = "autocompleteId",
-           chromInfoServer    = paste0(localhost, default_router),
+           chromInfoServer    = full_router,
            chromInfoId        = "hg19",
            visible            = FALSE
         ),
@@ -65,7 +68,7 @@ default_local_viewconf <- function(localhost="http://127.0.0.1", port=3838) {
                 list(
                   uid        = "hic-heatmap-inner",
                   type       = "heatmap",
-                  server     = paste0(localhost, default_router), # same origin
+                  server     = full_router, # same origin
                   tilesetUid = "synthetic-hic-uuid-0001",  # Rao 2014 GM12878
                   options = list(
                     name               = "Synthetic Hi-C",
@@ -107,9 +110,9 @@ create_local_viewconf <- function(session){
   protocol <- session$clientData$url_protocol
   localhost <- paste0(protocol, '//', hostname)
   localserver <- paste0(localhost, ':', port, .globals$api_path)
+  chromInfoPath <- paste0(localserver, '/chrom-sizes/?id=', uid)
   viewconf <- default_local_viewconf(localhost=localhost, port=port)
-  viewconf$views[[1]]$chromInfoPath <-
-    paste0(localserver, '/chrom-sizes/?id=', uid)
+  viewconf$views[[1]]$chromInfoPath <- chromInfoPath
   viewconf$views[[1]]$genomePositionSearchBox$chromInfoId <- uid
   viewconf$views[[1]]$genomePositionSearchBox$autocompleteId <-
     sub('.{10}$', 'chromlabel', uid)
@@ -129,10 +132,12 @@ create_local_viewconf <- function(session){
     len_info$maxWidth
   viewconf$views[[1]]$tracks$top <- list(
     list(
-      chromInfoPath    = viewconf$views[[1]]$chromInfoPath,
+      chromInfoPath    = chromInfoPath,
       type   = "horizontal-chromosome-labels",
       height = 30L,
       uid = sub('.{10}$', 'chromlabel', uid),
+      server = localserver,
+      tilesetUid = uid,
       options = list(
         tickPositions      = "even",
         tickFormat         = "si",
