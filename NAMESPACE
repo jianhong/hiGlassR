@@ -2,7 +2,35 @@
 
 export(coolViewer)
 export(coolViewerOutput)
+export(default_local_viewconf)
 export(default_viewconf)
 export(rendercoolViewer)
-import(htmlwidgets)
+importFrom(GenomicRanges,GRanges)
+importFrom(IRanges,IRanges)
+importFrom(base64enc,base64encode)
+importFrom(htmlwidgets,
+  createWidget,
+  shinyRenderWidget,
+  shinyWidgetOutput
+)
+importFrom(jsonlite,toJSON)
 importFrom(methods,getPackageName)
+importFrom(rhdf5,
+  H5Fopen,
+  h5closeAll,
+  h5ls,
+  h5read
+)
+importFrom(rtracklayer,import)
+importFrom(shiny,
+  NS,
+  fileInput,
+  fluidPage,
+  fluidRow,
+  moduleServer,
+  observeEvent,
+  parseQueryString,
+  reactiveValues,
+  runApp,
+  titlePanel
+)

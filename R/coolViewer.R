@@ -4,15 +4,16 @@
 #' @param width,height Widget dimensions (CSS units or pixels).
 #' @param elementId Optional explicit HTML element id.
 #' @return An object of class htmlwidget
-#' @import htmlwidgets
+#' @importFrom htmlwidgets createWidget shinyWidgetOutput shinyRenderWidget
 #' @importFrom methods getPackageName
 #' @export
 coolViewer <- function(viewconf = default_viewconf(),
                        width="100%", height=600,
                        elementId = NULL){
-  htmlwidgets::createWidget(
+  localFile=FALSE ## currently localFile does not work. can not regist the dataFetcher.
+  createWidget(
     name = 'coolviewer',
-    x = list(viewconf=viewconf),
+    x = list(viewconf=viewconf, localFile=localFile),
     width = width,
     height = height,
     package = getPackageName(),
@@ -30,7 +31,7 @@ default_viewconf <- function() {
   list(
     editable  = TRUE,
     zoomFixed = FALSE,
-    trackSourceServers = list("https://higlass.io/api/v1"),
+    trackSourceServers = list("https://higlass.io/api/v1", "https://resgen.io/api/v1/gt/paper-data"),
     exportViewUrl      = "https://higlass.io/api/v1/viewconfs",
     views = list(
       list(
@@ -44,36 +45,59 @@ default_viewconf <- function() {
           autocompleteId     = "OHJakQICQD6gTD7skx4EWA",
           chromInfoServer    = "https://higlass.io/api/v1",
           chromInfoId        = "hg19",
-          visible            = TRUE
+          visible            = FALSE
         ),
         layout = list(x = 0, y = 0, w = 12, h = 12,
                       i = "main-view", moved = FALSE, static = FALSE),
+        genome = "hg19",
         tracks = list(
           top = list(
             list(
-              uid    = "top-axis",
-              type   = "top-axis",
-              height = 20L,
+              uid = "OHJakQICQD6gTD7skx4EWA",
+              type = "horizontal-gene-annotations",
+              tilesetUid = 'OHJakQICQD6gTD7skx4EWA',
+              server = 'https://higlass.io/api/v1',
+              height = 60L,
               options = list(
-                tickPositions      = "even",
-                tickFormat         = "si",
-                showMousePosition  = TRUE,
-                mousePositionColor = "#999999"
+                name = "Gene Annotations (hg19)",
+                fontSize = 10,
+                labelColor = "black",
+                labelBackgroundColor = "#ffffff",
+                labelPosition = "hidden",
+                labelLeftMargin = 0,
+                labelRightMargin = 0,
+                labelTopMargin = 0,
+                labelBottomMargin = 0,
+                minHeight = 24,
+                plusStrandColor = "blue",
+                minusStrandColor = "red",
+                trackBorderWidth = 0,
+                trackBorderColor = "black",
+                showMousePosition = FALSE,
+                mousePositionColor = "#000000",
+                geneAnnotationHeight = 16,
+                geneLabelPosition = "outside",
+                geneStrandSpacing = 4
               )
+            ),
+            list(
+                chromInfoPath= "https://s3.amazonaws.com/pkerp/data/hg19/chromSizes.tsv",
+                type="horizontal-chromosome-labels",
+                height = 30L,
+                uid= "X4e_1DKiQHmyghDa6lLMVA",
+                options = list(
+                  color= "#808080",
+                  stroke= "#ffffff",
+                  fontSize = 12,
+                  fontIsLeftAligned = FALSE,
+                  showMousePosition = FALSE,
+                  mousePositionColor= "#000000",
+                  reverseOrientation = FALSE
+                )
             )
           ),
           left = list(
-            list(
-              uid   = "left-axis",
-              type  = "left-axis",
-              width = 20L,
-              options = list(
-                tickPositions      = "even",
-                tickFormat         = "si",
-                showMousePosition  = TRUE,
-                mousePositionColor = "#999999"
-              )
-            )
+
           ),
           center = list(
             list(
@@ -81,27 +105,43 @@ default_viewconf <- function() {
               type = "combined",
               contents = list(
                 list(
-                  uid        = "hic-heatmap-inner",
+                  uid        = "GjuZed1ySGW1IzZZqFB9BA",
                   type       = "heatmap",
                   server     = "https://higlass.io/api/v1",
                   tilesetUid = "CQMd6V_cRw6iCI_-Unl3PQ",  # Rao 2014 GM12878
                   options = list(
-                    name               = "GM12878 in-situ MboI (Rao 2014)",
-                    colorRange         = list("white",
-                                              "rgba(245,166,35,1.0)",
-                                              "rgba(208,2,27,1.0)",
-                                              "black"),
-                    heatmapValueScaling   = "log",
-                    valueScaleMin         = 0.0001,
-                    valueScaleMax         = 0.05,
-                    showMousePosition     = TRUE,
-                    mousePositionColor    = "#999999",
-                    labelPosition         = "topLeft",
-                    labelColor            = "black",
-                    labelBackgroundColor  = "white",
-                    labelBackgroundOpacity = 0.5,
-                    showTooltip           = TRUE
-                  )
+                    maxZoom = NULL,
+                    labelPosition = "bottomRight",
+                    name = "Rao et al. (2014) GM12878 MboI (allreps) 1kb",
+                    backgroundColor = "#eeeeee",
+                    labelLeftMargin = 0,
+                    labelRightMargin = 0,
+                    labelTopMargin = 0,
+                    labelBottomMargin = 0,
+                    labelShowResolution = TRUE,
+                    labelShowAssembly = TRUE,
+                    colorRange = list(
+                      "white",
+                      "rgba(245,166,35,1.0)",
+                      "rgba(208,2,27,1.0)",
+                      "black"
+                    ),
+                    colorbarBackgroundColor = "#ffffff",
+                    minWidth = 100,
+                    minHeight = 100,
+                    colorbarPosition = "topRight",
+                    trackBorderWidth = 0,
+                    trackBorderColor = "black",
+                    heatmapValueScaling = "log",
+                    showMousePosition = FALSE,
+                    mousePositionColor = "#000000",
+                    showTooltip = FALSE,
+                    extent = "full",
+                    zeroValueColor = NULL,
+                    scaleStartPercent = "0.00000",
+                    scaleEndPercent = "1.00000"
+                  ),
+                  transforms = list(name='ICE', value='weight')
                 )
               )
             )
@@ -135,7 +175,7 @@ default_viewconf <- function() {
 #'
 #' @export
 coolViewerOutput <- function(outputId, width = '100%', height = '600px'){
-  htmlwidgets::shinyWidgetOutput(outputId, 'coolviewer', width, height,
+  shinyWidgetOutput(outputId, 'coolviewer', width, height,
                                  package = 'hiGlassR')
 }
 
@@ -143,6 +183,6 @@ coolViewerOutput <- function(outputId, width = '100%', height = '600px'){
 #' @export
 rendercoolViewer <- function(expr, env = parent.frame(), quoted = FALSE) {
   if (!quoted) { expr <- substitute(expr) } # force quoted
-  htmlwidgets::shinyRenderWidget(expr, coolViewerOutput, env, quoted = TRUE)
+  shinyRenderWidget(expr, coolViewerOutput, env, quoted = TRUE)
 }
 

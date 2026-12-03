@@ -3,3 +3,6 @@
 .RData
 .Ruserdata
 .positai
+ignore
+**.DS_Store
+*.Rproj
