@@ -86,7 +86,7 @@ fetch_cooler_tile <- function(path, z, x, y) {
   list(
     dtype  = "float32",
     shape  = list(tileSize, tileSize),
-    size = 0.8, #as.integer(res_z),
+    size = 1, #as.integer(res_z),
     min_value = 0.0,
     max_value = max(mat, na.rm = TRUE),
     dense  = encodeing(mat),
